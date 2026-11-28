@@ -60,7 +60,7 @@ export function buildSwingSeat(ctx, p) {
   const fabric = mat('#4d5256', 0.95);
   const fabric2 = mat('#8a8f92', 0.95);
 
-  box(g, w + 1.4, 0.05, d + 1.2, paving(), 0, -0.025, 0);
+  if (!p.scene) box(g, w + 1.4, 0.05, d + 1.2, paving(), 0, -0.025, 0);
 
   // khung chữ A hai bên
   for (const sx of [-1, 1]) {
@@ -127,9 +127,11 @@ export function buildSwingSeat(ctx, p) {
   });
 
   // chậu cây trang trí
-  const pot = mat('#7b7f80', 0.9);
-  plant(g, -(w / 2 + 0.55), -0.4, 1.3, pot);
-  plant(g, w / 2 + 0.55, 0.45, 1.1, pot);
+  if (!p.scene) {
+    const pot = mat('#7b7f80', 0.9);
+    plant(g, -(w / 2 + 0.55), -0.4, 1.3, pot);
+    plant(g, w / 2 + 0.55, 0.45, 1.1, pot);
+  }
 
   // chuyển động: nút "Đưa xích đu" làm ghế đưa qua lại và tắt dần
   let amp = 0;
@@ -143,72 +145,6 @@ export function buildSwingSeat(ctx, p) {
       pivot.rotation.x = amp * Math.sin(phase);
     },
   };
-  return g;
-}
-
-export function buildHammock(ctx, p) {
-  const g = new THREE.Group();
-  const metal = ctx.metal;
-  const L = p.w || 3.4; // chiều dài khung
-  const W = p.d || 1.0;
-  const hk = p.h || 1.25; // cao điểm treo
-  box(g, L + 1.0, 0.05, W + 1.2, paving(), 0, -0.025, 0);
-
-  // hai đầu khung chữ A + thanh đáy dọc
-  for (const sx of [-1, 1]) {
-    const x = sx * (L / 2);
-    for (const sz of [-1, 1]) beam(g, [x, 0, sz * (W / 2)], [x, hk, 0], 0.06, 0.06, metal);
-    box(g, 0.08, 0.06, 0.08, metal, x, hk + 0.015, 0);
-    cyl(g, 0.012, 0.09, metal, x, hk - 0.04, 0, 10); // móc treo
-  }
-  for (const sz of [-1, 1]) box(g, L, 0.05, 0.05, metal, 0, 0.03, sz * (W / 2));
-  box(g, 0.05, 0.05, W, metal, -L / 2, 0.03, 0);
-  box(g, 0.05, 0.05, W, metal, L / 2, 0.03, 0);
-  box(g, L, 0.045, 0.045, metal, 0, 0.42, 0); // thanh giằng giữa (đỡ hai đầu)
-
-  // tấm võng căng giữa hai móc (võng vải, độ trũng hình xích đạo)
-  const segX = 40;
-  const segZ = 10;
-  const geo = new THREE.PlaneGeometry(1, 1, segX, segZ);
-  const pos = geo.attributes.position;
-  const hw = 0.42; // nửa bề rộng tấm võng
-  const span = L - 0.3;
-  const sag = 0.62;
-  for (let i = 0; i < pos.count; i++) {
-    const u = pos.getX(i) + 0.5; // 0..1 dọc chiều dài
-    const v = pos.getY(i); // -0.5..0.5 ngang
-    const x = (u - 0.5) * span;
-    const t = (u - 0.5) * 2;
-    const y = hk - 0.08 - sag * (1 - t * t) - 0.1 * (1 - Math.pow(2 * v, 2)) * (1 - t * t);
-    const z = v * 2 * hw * (0.55 + 0.45 * (1 - t * t));
-    pos.setXYZ(i, x, y, z);
-  }
-  geo.computeVertexNormals();
-  const cloth = new THREE.MeshStandardMaterial({ color: '#d9cdb4', roughness: 0.95, side: THREE.DoubleSide });
-  // tấm võng + gối nằm trong nhóm quay quanh đường móc treo
-  const swingG = new THREE.Group();
-  swingG.position.set(0, hk, 0);
-  g.add(swingG);
-  const sheet = shadowed(new THREE.Mesh(geo, cloth));
-  sheet.position.y = -hk;
-  swingG.add(sheet);
-  const pillow = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 10), mat('#6c7377', 0.95)));
-  pillow.scale.set(1.4, 0.55, 1);
-  pillow.position.set(-span * 0.27, -0.08 - sag * 0.74 + 0.1, 0);
-  swingG.add(pillow);
-
-  let phase = 0;
-  let amp = 0;
-  g.userData.motion = {
-    labelOff: 'Đưa võng',
-    labelOn: 'Dừng võng',
-    update(on, dt) {
-      amp += ((on ? 0.06 : 0) - amp) * Math.min(1, dt * (on ? 2 : 1.2));
-      phase += dt * 2.0;
-      swingG.rotation.x = amp * Math.sin(phase);
-    },
-  };
-  plant(g, -(L / 2 + 0.6), 0.3, 1.2, mat('#7b7f80', 0.9));
   return g;
 }
 

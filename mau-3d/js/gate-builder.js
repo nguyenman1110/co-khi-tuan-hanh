@@ -3,7 +3,10 @@
 import * as THREE from 'three';
 import { buildPanoGate } from './pano/pano-gate.js';
 import { buildDetailFence } from './pano/fence-detail.js';
-import { buildSwingSeat, buildHammock, buildPergola, buildBalcony } from './pano/extras.js';
+import { buildSwingSeat, buildPergola, buildBalcony } from './pano/extras.js';
+import { buildHammock } from './pano/hammock.js';
+import { buildGarden, buildLivingRoom } from './pano/spaces.js';
+import { buildVilla } from './pano/villa-scene.js';
 
 const T = 0.05; // bề dày khung cánh
 const FRAME_D = 0.045; // độ sâu khung cánh
@@ -280,31 +283,74 @@ function pillar(ctx, x, height) {
 }
 
 // ---------- Các loại công trình ----------
+// Cổng mở quay vào sân: 2 cánh (mỗi bên 1 cánh) hoặc 4 cánh (mỗi bên 2 cánh gập đôi rồi quay vào sân).
+// Bên phải là bản soi gương của bên trái (scale.x = −1) nên chuyển động hai bên đối xứng.
 function buildSwing(ctx, p) {
   const { w, h } = p;
   const group = new THREE.Group();
   const clearance = 0.08;
   const leafH = h - clearance;
-  const gap = 0.03;
-  const edge = 0.01;
-  const leafW = w / 2 - gap / 2 - edge;
+  const gap = 0.02; // khe giữa hai cánh gặp nhau
+  const edge = 0.012; // khe cánh – trụ
+  const joint = 0.012; // khe bản lề gập giữa hai cánh một bên
+  const four = p.leaves === 4;
+  const halfW = w / 2 - gap / 2 - edge;
+  const leafW = four ? (halfW - joint) / 2 : halfW;
 
   group.add(pillar(ctx, -(w / 2 + 0.2), h + 0.55));
   group.add(pillar(ctx, w / 2 + 0.2, h + 0.55));
 
-  const left = buildLeaf(ctx, leafW, leafH, p);
-  left.position.set(-w / 2 + edge, clearance, 0);
-  const right = buildLeaf(ctx, leafW, leafH, p);
-  right.position.set(gap / 2, clearance, 0);
-  group.add(left, right);
-
-  for (const side of [-1, 1]) {
-    for (const y of [clearance + 0.25, h - 0.25]) {
-      const hinge = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.12, 12), ctx.metal));
-      hinge.position.set(side * (w / 2 + 0.01), y, 0);
-      group.add(hinge);
+  const sides = [];
+  for (const dir of [1, -1]) {
+    const side = new THREE.Group();
+    side.scale.x = dir;
+    group.add(side);
+    const outer = new THREE.Group(); // trục bản lề trụ
+    outer.position.set(-w / 2 + edge, 0, 0);
+    side.add(outer);
+    const a = buildLeaf(ctx, leafW, leafH, p);
+    a.position.set(0, clearance, 0);
+    outer.add(a);
+    let fold = null;
+    if (four) {
+      fold = new THREE.Group(); // trục bản lề gập, lùi nhẹ về phía sân
+      fold.position.set(leafW + joint / 2, 0, -0.032);
+      outer.add(fold);
+      const b = buildLeaf(ctx, leafW, leafH, p);
+      b.position.set(joint / 2, clearance, 0.032);
+      fold.add(b);
     }
+    // cối bản lề
+    for (const y of [clearance + 0.25, h - 0.25]) {
+      const hinge = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.12, 12), ctx.metal));
+      hinge.position.set(-w / 2 + edge - 0.006, y, -0.03);
+      side.add(hinge);
+      if (four) {
+        const fh = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.1, 12), ctx.metal));
+        fh.position.set(leafW + joint / 2, y, -0.032);
+        outer.add(fh);
+      }
+    }
+    sides.push({ outer, fold });
   }
+
+  let t = 0;
+  const ease = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  group.userData.motion = {
+    labelOff: 'Mở cổng',
+    labelOn: 'Đóng cổng',
+    update(on, dt) {
+      const target = on ? 1 : 0;
+      t += Math.sign(target - t) * Math.min(Math.abs(target - t), dt * 0.3);
+      for (const sd of sides) {
+        if (sd.fold) {
+          sd.fold.rotation.y = ease(clamp(t / 0.5)) * Math.PI;
+          sd.outer.rotation.y = (ease(clamp((t - 0.5) / 0.5)) * Math.PI) / 2;
+        } else sd.outer.rotation.y = (ease(t) * Math.PI) / 2;
+      }
+    },
+  };
   return group;
 }
 
@@ -327,10 +373,12 @@ function buildSlide(ctx, p) {
   const wallH = Math.min(1.1, h * 0.6);
   const parkLen = travel + overlap + 0.35;
   const wallX0 = w / 2 + 0.4;
-  group.add(box(parkLen, wallH, 0.22, ctx.concrete, wallX0 + parkLen / 2, wallH / 2, 0));
-  group.add(box(parkLen + 0.04, 0.05, 0.28, ctx.concrete, wallX0 + parkLen / 2, wallH + 0.025, 0));
-  group.add(box(0.6, wallH, 0.22, ctx.concrete, -(w / 2 + 0.4 + 0.3), wallH / 2, 0));
-  group.add(box(0.64, 0.05, 0.28, ctx.concrete, -(w / 2 + 0.4 + 0.3), wallH + 0.025, 0));
+  if (!p.inScene) {
+    group.add(box(parkLen, wallH, 0.22, ctx.concrete, wallX0 + parkLen / 2, wallH / 2, 0));
+    group.add(box(parkLen + 0.04, 0.05, 0.28, ctx.concrete, wallX0 + parkLen / 2, wallH + 0.025, 0));
+    group.add(box(0.6, wallH, 0.22, ctx.concrete, -(w / 2 + 0.4 + 0.3), wallH / 2, 0));
+    group.add(box(0.64, 0.05, 0.28, ctx.concrete, -(w / 2 + 0.4 + 0.3), wallH + 0.025, 0));
+  }
 
   // ray + dầm bê tông chạy suốt từ đầu cổng tới hết đoạn tường nhận cánh
   const x0 = -w / 2 - 0.5;
@@ -438,8 +486,41 @@ function buildRail(ctx, p) {
 
 const BUILDERS = { swing: buildSwing, slide: buildSlide, fence: buildFence, rail: buildRail, swingseat: buildSwingSeat, hammock: buildHammock, pergola: buildPergola, balcony: buildBalcony };
 
+// ---------- Không gian đặt sản phẩm ----------
+// scene: 'villa' (cổng trong khuôn viên biệt thự) | 'garden' (sân vườn) | 'room' (phòng khách)
+export const SCENES_FOR = { swing: ['villa'], slide: ['villa'], swingseat: ['garden', 'room'], hammock: ['room', 'garden'] };
+function wrapScene(product, params, scene, ctx, colorHex) {
+  const outer = new THREE.Group();
+  outer.add(product);
+  product.updateMatrixWorld(true);
+  const fb = new THREE.Box3().setFromObject(product);
+  if (product.userData.fit) {
+    fb.min.x = product.userData.fit.minX;
+    fb.max.x = product.userData.fit.maxX;
+  }
+  const size = fb.getSize(new THREE.Vector3());
+  let villa = null;
+  if (scene === 'villa') {
+    villa = buildVilla({ gateW: params.w, pillarOuter: params.w / 2 + 0.4, colorHex, fenceStyle: 'qua-tram-2', fenceH: 1.0, baseH: 0.5, hedgeSides: params.kind === 'slide' ? [-1] : [-1, 1] });
+    outer.add(villa.group);
+    fb.expandByVector(new THREE.Vector3(0.6, 0, 0.4));
+  } else if (scene === 'room') outer.add(buildLivingRoom({ w: size.x, d: size.z }));
+  else outer.add(buildGarden({ w: size.x, d: size.z }));
+  outer.userData.fitBox = fb;
+  outer.userData.hideFloor = true;
+  outer.userData.wide = true;
+  outer.userData.motion = product.userData.motion;
+  outer.userData.metal = ctx.metal;
+  outer.userData.setColor = (hex) => {
+    ctx.metal.color.set(hex);
+    if (villa) villa.setColor(hex);
+  };
+  outer.userData.groundY = 0;
+  return outer;
+}
+
 // ---------- API ----------
-export function buildGate(params, colorHex) {
+export function buildGate(params, colorHex, opts = {}) {
   if (params.kind === 'fence-detail') {
     const f = buildDetailFence(params, colorHex);
     return { group: f.group, size: { w: params.w, h: params.h } };
@@ -456,9 +537,12 @@ export function buildGate(params, colorHex) {
     concrete: new THREE.MeshStandardMaterial({ color: 0xd9d3c7, roughness: 0.92, metalness: 0 }),
     lamp: new THREE.MeshStandardMaterial({ color: 0xfff2d4, emissive: 0xffe2a0, emissiveIntensity: 0.4, roughness: 0.4 }),
   };
-  const group = builder(ctx, params);
+  const scene = opts.scene && (SCENES_FOR[params.kind] || []).includes(opts.scene) ? opts.scene : null;
+  const p2 = scene ? { ...params, scene, inScene: true } : params;
+  let group = builder(ctx, p2);
   group.userData.metal = ctx.metal;
   if (group.userData.groundY === undefined) group.userData.groundY = 0;
+  if (scene) group = wrapScene(group, params, scene, ctx, colorHex);
   return { group, size: { w: params.w, h: params.h } };
 }
 

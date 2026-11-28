@@ -2,6 +2,7 @@ import { mountChrome, markNoWebGL, esc, bindRange, quoteUrl } from './common.js'
 import { SITE } from '../site.config.js';
 import { MODELS, CATEGORIES, STYLES, COLORS, getModel, getColor, labelOf } from '../data/models.js';
 import { hasWebGL, createViewer } from './viewer.js';
+import { SCENES_FOR } from './gate-builder.js';
 import { cardHTML } from './cards.js';
 
 mountChrome('gallery');
@@ -32,6 +33,26 @@ const swatchesEl = document.getElementById('swatches');
 const rotateBtn = document.getElementById('rotate');
 let viewer = null;
 let colorId = getColor(model.mauMacDinh).id;
+// Không gian đặt sản phẩm (cổng trong khuôn viên nhà, xích đu / võng trong sân vườn hoặc phòng khách)
+const SCENE_LABEL = { villa: 'Trong khuôn viên nhà', garden: 'Sân vườn', room: 'Phòng khách', none: 'Chỉ sản phẩm' };
+const sceneOptions = SCENES_FOR[model.params.kind] ? [...SCENES_FOR[model.params.kind], 'none'] : [];
+let scene = model.params.defaultScene || sceneOptions[0] || null;
+function setupScene() {
+  if (!sceneOptions.length) return;
+  const pick = document.getElementById('scene-pick');
+  const paint = () => {
+    pick.innerHTML = sceneOptions.map((s) => `<button type="button" class="chip" data-s="${s}" aria-pressed="${s === scene}">${SCENE_LABEL[s]}</button>`).join('');
+  };
+  paint();
+  document.getElementById('scene-ctl').hidden = false;
+  pick.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-s]');
+    if (!b || b.dataset.s === scene) return;
+    scene = b.dataset.s;
+    paint();
+    viewer.show(model.params, getColor(colorId).hex, { scene: scene === 'none' ? null : scene });
+  });
+}
 
 function paintSwatches() {
   swatchesEl.innerHTML = COLORS.map(
@@ -54,8 +75,9 @@ if (!hasWebGL()) {
 } else {
   try {
     viewer = createViewer(document.getElementById('view'));
-    viewer.show(model.params, getColor(colorId).hex);
+    viewer.show(model.params, getColor(colorId).hex, { scene });
     setupHeight();
+    setupScene();
   } catch (e) {
     console.error(e);
     markNoWebGL(stage);
@@ -81,7 +103,7 @@ function setupHeight() {
   rngH.value = String(params.h);
   document.getElementById('rng-base').value = String(params.baseH ?? 0.35);
   document.getElementById('height-ctl').hidden = false;
-  const apply = () => viewer.show(params, getColor(colorId).hex, { keepCamera: true });
+  const apply = () => viewer.show(params, getColor(colorId).hex, { keepCamera: true, scene });
   bindRange('rng-h', (v) => {
     params.h = v;
     apply();

@@ -73,7 +73,7 @@ function shrub(parent, x, z, r, mat, y0 = 0) {
 
 // fenceStyle: một kiểu trong FENCE_STYLES (hàng rào chi tiết 60 cm trên bệ đá) hoặc 'cu' (rào thanh đứng cao kiểu cũ).
 // fenceH: cao hàng rào phía trên tường chân rào; baseH: cao tường / bệ chân rào; wallH: cao tường bao hai bên và phía sau.
-export function buildVilla({ gateW, pillarOuter, colorHex, fenceStyle = 'qua-tram-2', fenceH = 1.0, baseH = 0.5, wallH = 1.9 }) {
+export function buildVilla({ gateW, pillarOuter, colorHex, fenceStyle = 'qua-tram-2', fenceH = 1.0, baseH = 0.5, wallH = 1.9, hedgeSides = [-1, 1] }) {
   const g = new THREE.Group();
   g.name = 'canh-biet-thu';
   const XL = 12;
@@ -161,7 +161,7 @@ export function buildVilla({ gateW, pillarOuter, colorHex, fenceStyle = 'qua-tra
           cursor += 0.36;
         }
       }
-      for (let x = pillarOuter + 0.7; x < XL - 0.6; x += 0.85) shrub(fenceGroup, sx * x, -0.75, 0.38 + 0.06 * Math.sin(x * 3), hedge);
+      if (hedgeSides.includes(sx)) for (let x = pillarOuter + 0.7; x < XL - 0.6; x += 0.85) shrub(fenceGroup, sx * x, -0.75, 0.38 + 0.06 * Math.sin(x * 3), hedge);
     }
   }
   rebuildFences();

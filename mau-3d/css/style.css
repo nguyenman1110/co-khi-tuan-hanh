@@ -378,3 +378,6 @@ dialog.parts td:last-child { min-width: 240px; color: var(--muted); }
 @media (max-width: 960px) {
   .ov-cta { right: 10px; bottom: 10px; padding: 10px 14px; font-size: 0.8125rem; }
 }
+
+/* chọn không gian đặt sản phẩm */
+.scene-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }

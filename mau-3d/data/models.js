@@ -205,7 +205,7 @@ export const MODELS = [
     moTa: 'Thanh đứng đều nhau, đầu mũi giáo sắc nét. Kiểu cổng truyền thống, bền và dễ hợp với nhiều kiểu nhà.',
     mauMacDinh: 'den-nham',
     noiBat: true,
-    params: { kind: 'swing', w: 3.6, h: 1.8, bars: { dir: 'v', spacing: 0.13 }, finial: 'spear', ornament: 'none', cnc: null },
+    params: { kind: 'swing', leaves: 4, w: 3.6, h: 1.8, bars: { dir: 'v', spacing: 0.13 }, finial: 'spear', ornament: 'none', cnc: null },
   },
   {
     id: 'cong-4-canh-hoa-van',
@@ -217,7 +217,7 @@ export const MODELS = [
     moTa: 'Hoa văn xoắn uốn mềm mại ở phần trên và dưới cánh, đầu thanh hình hoa. Hợp biệt thự, nhà phố kiểu cổ điển.',
     mauMacDinh: 'vang-dong',
     noiBat: false, // đang là mẫu ở banner trang chủ
-    params: { kind: 'swing', w: 3.8, h: 1.9, bars: { dir: 'v', spacing: 0.17 }, finial: 'flower', ornament: 'scroll', cnc: null },
+    params: { kind: 'swing', leaves: 4, w: 3.8, h: 1.9, bars: { dir: 'v', spacing: 0.17 }, finial: 'flower', ornament: 'scroll', cnc: null },
   },
   {
     id: 'cong-4-canh-thanh-ngang',
@@ -229,7 +229,7 @@ export const MODELS = [
     moTa: 'Các thanh ngang song song, tối giản và gọn gàng. Thoáng nhìn nhưng vẫn kín đáo, hợp nhà phố hiện đại.',
     mauMacDinh: 'xam-ghi',
     noiBat: false,
-    params: { kind: 'swing', w: 3.6, h: 1.8, bars: { dir: 'h', spacing: 0.14, size: 0.03 }, finial: 'none', ornament: 'none', cnc: null },
+    params: { kind: 'swing', leaves: 4, w: 3.6, h: 1.8, bars: { dir: 'h', spacing: 0.14, size: 0.03 }, finial: 'none', ornament: 'none', cnc: null },
   },
 
   // ---------- Lan can ban công (dựng bối cảnh ban công + tường nhà) ----------
@@ -298,16 +298,28 @@ export const MODELS = [
     params: { kind: 'swingseat', w: 2.4, d: 1.7, h: 2.1 },
   },
   {
-    id: 'vong-khung-thep',
-    ten: 'Khung võng thép · võng vải',
+    id: 'vong-xep-khung-tron',
+    ten: 'Võng xếp khung ống tròn Ø32 · lưới sọc màu',
     loai: 'ghe-vong',
     phongCach: 'hien-dai',
-    kichThuoc: 'Dài 3,4 m × Rộng 1,0 m × Cao 1,25 m',
-    vatLieu: 'Khung chữ A hộp 60×60, thanh đáy 50×50, móc treo Ø24, võng vải',
-    moTa: 'Hai đầu khung chữ A nối bằng thanh đáy dọc, võng vải căng giữa hai móc treo. Có thể tháo rời để cất.',
+    kichThuoc: 'Dài 2,59 m × Rộng 0,75 m × Cao 0,79 m (chỉnh dài 2,1–2,7 m)',
+    vatLieu: 'Khung ống thép Ø32 dày 1,2 mm sơn tĩnh điện, chân đế hộp 40×40, thanh chống Ø27, móc bạc đạn',
+    moTa: 'Cấu tạo như võng xếp phổ biến: chân đế gập đôi bằng ống lồng + chốt bấm, hai cọc chữ A bẻ khuỷu bắt chốt xoay vào chân ngang, thanh chống chỉnh 3 nấc trên bát răng cưa, đầu cọc có móc bạc đạn. Lưới đan sọc màu, cây chặn hai đầu, dây quạt chụm lên vòng treo.',
+    mauMacDinh: 'xam-ghi',
+    noiBat: true,
+    params: { kind: 'hammock', w: 2.59, d: 0.745, h: 0.79, frame: 'tron', net: 'sac-mau' },
+  },
+  {
+    id: 'vong-xep-khung-hop',
+    ten: 'Võng xếp khung hộp vuông · lưới đỏ',
+    loai: 'ghe-vong',
+    phongCach: 'hien-dai',
+    kichThuoc: 'Dài 2,7 m × Rộng 0,75 m × Cao 0,86 m (chỉnh dài 2,1–2,7 m)',
+    vatLieu: 'Khung thép hộp vuông sơn tĩnh điện, chân đế hộp 50 & 40, thanh chống Ø27',
+    moTa: 'Khung hộp vuông dày, cứng vững hơn ống tròn. Cùng cấu tạo chân đế gập đôi, cọc chữ A, thanh chống 3 nấc và móc bạc đạn; lưới đỏ đan dày.',
     mauMacDinh: 'den-nham',
     noiBat: false,
-    params: { kind: 'hammock', w: 3.4, d: 1.0, h: 1.25 },
+    params: { kind: 'hammock', w: 2.7, d: 0.75, h: 0.86, frame: 'vuong', net: 'do', sag: 0.27 },
   },
 
   // ---------- Cổng lùa ----------

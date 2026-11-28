@@ -95,7 +95,8 @@ export function createStage(renderer) {
     floor.position.y = y - 0.003;
     shadowCatcher.position.y = y - 0.001;
 
-    const box = new THREE.Box3().setFromObject(group);
+    const box = group.userData.fitBox ? group.userData.fitBox.clone() : new THREE.Box3().setFromObject(group);
+    floor.visible = shadowCatcher.visible = !group.userData.hideFloor;
     if (group.userData.fit) {
       box.min.x = group.userData.fit.minX; // phần nhìn chính (mô hình có đoạn dài phụ như tường nhận cánh lùa)
       box.max.x = group.userData.fit.maxX;
@@ -196,12 +197,12 @@ export function createViewer(container, options = {}) {
     controls,
     show(params, colorHex, opts = {}) {
       const keep = opts.keepCamera ? { p: stage.camera.position.clone(), t: controls.target.clone() } : null;
-      const { group } = buildGate(params, colorHex);
+      const { group } = buildGate(params, colorHex, { scene: opts.scene });
       const aspect = Math.max(0.1, container.clientWidth / Math.max(1, container.clientHeight));
       const f = stage.setGroup(group, aspect);
       controls.target.copy(f.target);
       controls.minDistance = f.dist * 0.45;
-      controls.maxDistance = f.dist * 1.8;
+      controls.maxDistance = f.dist * (group.userData.wide ? 3.2 : 1.8);
       if (keep) {
         stage.camera.position.copy(keep.p);
         controls.target.copy(keep.t);
