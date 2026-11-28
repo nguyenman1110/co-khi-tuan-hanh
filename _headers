@@ -7,22 +7,22 @@
   Cache-Control: public, max-age=2592000
 
 /css/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: no-cache
 
 /js/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: no-cache
 
 /mau-3d/vendor/*
   Cache-Control: public, max-age=31536000, immutable
 
 /mau-3d/thumbs/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=86400
 
 /mau-3d/css/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: no-cache
 
 /mau-3d/js/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: no-cache
 
 /mau-3d/data/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: no-cache
