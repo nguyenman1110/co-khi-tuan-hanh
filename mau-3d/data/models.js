@@ -1,7 +1,8 @@
 // Danh sách mẫu. Thêm mẫu mới = thêm một đối tượng vào MODELS.
 //
 // params (đơn vị: mét):
-//   kind     'swing' cổng 2 cánh | 'slide' cổng lùa | 'fence' rào | 'rail' lan can
+//   kind     'swing' cổng 2 cánh | 'slide' cổng lùa | 'fence' rào | 'rail' lan can | 'balcony' lan can ban công
+//            | 'pergola' mái che khung kèo | 'swingseat' xích đu | 'hammock' khung võng (dựng trong js/pano/extras.js)
 //   w, h     rộng, cao (không tính đầu thanh)
 //   panels   số tấm (rào / lan can)
 //   bars     { dir:'v'|'h'|'grid', spacing, size }   thanh đứng / ngang / ô vuông
@@ -16,6 +17,8 @@ export const CATEGORIES = [
   { id: 'cong-lua', ten: 'Cổng lùa' },
   { id: 'rao-sat', ten: 'Hàng rào sắt' },
   { id: 'lan-can', ten: 'Lan can' },
+  { id: 'mai-che', ten: 'Mái che khung kèo' },
+  { id: 'ghe-vong', ten: 'Xích đu – ghế võng' },
 ];
 
 // Nhóm cấp 1 trong bộ lọc: Cổng / Hàng rào / Lan can. Nhóm "Cổng" có thêm bộ lọc kiểu cổng (CATEGORIES).
@@ -23,6 +26,8 @@ export const GROUPS = [
   { id: 'cong', ten: 'Cổng', loai: ['cong-phoi', 'cong-pano', 'cong-4-canh', 'cong-lua'] },
   { id: 'rao-sat', ten: 'Hàng rào', loai: ['rao-sat'] },
   { id: 'lan-can', ten: 'Lan can', loai: ['lan-can'] },
+  { id: 'mai-che', ten: 'Mái che', loai: ['mai-che'] },
+  { id: 'ghe-vong', ten: 'Xích đu – võng', loai: ['ghe-vong'] },
 ];
 export const groupOf = (loai) => GROUPS.find((g) => g.loai.includes(loai))?.id;
 
@@ -225,6 +230,84 @@ export const MODELS = [
     mauMacDinh: 'xam-ghi',
     noiBat: false,
     params: { kind: 'swing', w: 3.6, h: 1.8, bars: { dir: 'h', spacing: 0.14, size: 0.03 }, finial: 'none', ornament: 'none', cnc: null },
+  },
+
+  // ---------- Lan can ban công (dựng bối cảnh ban công + tường nhà) ----------
+  {
+    id: 'lan-can-ban-cong-thanh-dung',
+    ten: 'Lan can ban công thanh đứng · tay vịn bản rộng',
+    loai: 'lan-can',
+    phongCach: 'hien-dai',
+    kichThuoc: 'Dài 4,2 m × Cao 1,1 m (chỉnh theo ban công)',
+    vatLieu: 'Trụ hộp 70×70, tay vịn bản 110×40, song vuông 22×22, thanh đáy 45×45',
+    moTa: 'Trụ cách 1,4 m, song đứng vuông đều đặn, tay vịn bản rộng thoải tay. Gọn, thoáng và hợp nhà phố hiện đại.',
+    mauMacDinh: 'den-nham',
+    noiBat: true,
+    params: { kind: 'balcony', w: 4.2, h: 1.1, bars: 'v', spacing: 0.11 },
+  },
+  {
+    id: 'lan-can-ban-cong-thanh-ngang',
+    ten: 'Lan can ban công thanh ngang',
+    loai: 'lan-can',
+    phongCach: 'hien-dai',
+    kichThuoc: 'Dài 4,2 m × Cao 1,1 m (chỉnh theo ban công)',
+    vatLieu: 'Trụ hộp 70×70, tay vịn bản 110×40, thanh ngang 28×28',
+    moTa: 'Năm thanh ngang chạy suốt giữa các trụ, đường nét thẳng và nhẹ. Lưu ý: thanh ngang dễ leo, cân nhắc với nhà có trẻ nhỏ.',
+    mauMacDinh: 'den-nham',
+    noiBat: false,
+    params: { kind: 'balcony', w: 4.2, h: 1.1, bars: 'h' },
+  },
+
+  // ---------- Mái che khung kèo ----------
+  {
+    id: 'mai-che-khung-keo-4-tru',
+    ten: 'Mái che khung kèo thép · tấm lợp poly',
+    loai: 'mai-che',
+    phongCach: 'hien-dai',
+    kichThuoc: 'Rộng 4,4 m × Sâu 3,2 m × Cao 2,7 m',
+    vatLieu: 'Trụ hộp 110×110, xà 180×100, kèo 55×100, tấm lợp polycarbonate trong mờ',
+    moTa: 'Bốn trụ thép, mái dốc nhẹ ra phía trước, kèo đặt cách 0,55 m. Tấm lợp lọt sáng, kèm đèn thả và bộ bàn ghế để hình dung không gian.',
+    mauMacDinh: 'den-nham',
+    noiBat: true,
+    params: { kind: 'pergola', w: 4.4, d: 3.2, h: 2.7, rise: 0.3, roof: 'poly' },
+  },
+  {
+    id: 'mai-che-khung-keo-dua-tuong',
+    ten: 'Mái hiên khung kèo dựa tường · tấm kính',
+    loai: 'mai-che',
+    phongCach: 'hien-dai',
+    kichThuoc: 'Rộng 4,0 m × Sâu 2,6 m × Cao 2,6 m',
+    vatLieu: 'Trụ hộp 110×110, xà 180×100, kèo 55×100, kính / tấm lợp trong',
+    moTa: 'Kèo gối vào tường nhà, chỉ cần hai trụ phía trước. Phù hợp hiên, sân sau hoặc lối đi cạnh cửa kính.',
+    mauMacDinh: 'den-nham',
+    noiBat: false,
+    params: { kind: 'pergola', w: 4.0, d: 2.6, h: 2.6, rise: 0.3, roof: 'glass', mount: 'wall' },
+  },
+
+  // ---------- Xích đu – ghế võng ----------
+  {
+    id: 'xich-du-khung-thep',
+    ten: 'Xích đu khung thép 2 chỗ · dây xích',
+    loai: 'ghe-vong',
+    phongCach: 'hien-dai',
+    kichThuoc: 'Rộng 2,4 m × Sâu 1,7 m × Cao 2,1 m',
+    vatLieu: 'Khung chữ A hộp 70×70, xà 90×90, xích Ø7, đệm bọc vải ngoài trời',
+    moTa: 'Khung chữ A hai bên, ghế treo bốn dây xích, đệm dày và tựa lưng ngả nhẹ. Bấm “Đưa xích đu” để xem ghế đung đưa.',
+    mauMacDinh: 'den-nham',
+    noiBat: true,
+    params: { kind: 'swingseat', w: 2.4, d: 1.7, h: 2.1 },
+  },
+  {
+    id: 'vong-khung-thep',
+    ten: 'Khung võng thép · võng vải',
+    loai: 'ghe-vong',
+    phongCach: 'hien-dai',
+    kichThuoc: 'Dài 3,4 m × Rộng 1,0 m × Cao 1,25 m',
+    vatLieu: 'Khung chữ A hộp 60×60, thanh đáy 50×50, móc treo Ø24, võng vải',
+    moTa: 'Hai đầu khung chữ A nối bằng thanh đáy dọc, võng vải căng giữa hai móc treo. Có thể tháo rời để cất.',
+    mauMacDinh: 'den-nham',
+    noiBat: false,
+    params: { kind: 'hammock', w: 3.4, d: 1.0, h: 1.25 },
   },
 
   // ---------- Cổng lùa ----------

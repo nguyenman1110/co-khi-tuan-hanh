@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { buildPanoGate } from './pano/pano-gate.js';
 import { buildDetailFence } from './pano/fence-detail.js';
+import { buildSwingSeat, buildHammock, buildPergola, buildBalcony } from './pano/extras.js';
 
 const T = 0.05; // bề dày khung cánh
 const FRAME_D = 0.045; // độ sâu khung cánh
@@ -307,26 +308,74 @@ function buildSwing(ctx, p) {
   return group;
 }
 
+// Cổng lùa: cánh chạy trên ray phía trong sân, SAU hai trụ; bên phải có đoạn tường nhận cánh khi mở.
+// (Trước đây cánh và ray nằm lọt trong thân trụ nên khi lùa sẽ xuyên qua trụ.)
 function buildSlide(ctx, p) {
   const { w, h } = p;
   const group = new THREE.Group();
-  const clearance = 0.1;
+  const clearance = 0.16; // gầm cánh: xe lăn + ray
+  const pillarX = w / 2 + 0.2;
+  const zLeaf = -0.3; // sau mặt trong của trụ (z = −0,23) một khoảng hở
+  const overlap = 0.1; // cánh gối ra sau mỗi trụ
+  const leafW = w + 2 * overlap;
+  const travel = w + overlap; // quãng lùa để mép cánh vượt khỏi khung cổng
+  const railY = 0.075;
 
-  group.add(pillar(ctx, -(w / 2 + 0.2), h + 0.55));
-  group.add(pillar(ctx, w / 2 + 0.2, h + 0.55));
+  group.add(pillar(ctx, -pillarX, h + 0.55), pillar(ctx, pillarX, h + 0.55));
 
-  const leaf = buildLeaf(ctx, w, h - clearance, p);
-  leaf.position.set(-w / 2, clearance, 0.12);
-  group.add(leaf);
+  // tường nhận cánh phía bên phải + đoạn tường ngắn bên trái
+  const wallH = Math.min(1.1, h * 0.6);
+  const parkLen = travel + overlap + 0.35;
+  const wallX0 = w / 2 + 0.4;
+  group.add(box(parkLen, wallH, 0.22, ctx.concrete, wallX0 + parkLen / 2, wallH / 2, 0));
+  group.add(box(parkLen + 0.04, 0.05, 0.28, ctx.concrete, wallX0 + parkLen / 2, wallH + 0.025, 0));
+  group.add(box(0.6, wallH, 0.22, ctx.concrete, -(w / 2 + 0.4 + 0.3), wallH / 2, 0));
+  group.add(box(0.64, 0.05, 0.28, ctx.concrete, -(w / 2 + 0.4 + 0.3), wallH + 0.025, 0));
 
-  // ray lùa + bánh xe
-  group.add(box(w + 0.8, 0.03, 0.06, ctx.metal, 0.4, 0.015, 0.12));
-  for (const x of [-w / 2 + 0.25, w / 2 - 0.25]) {
-    const wheel = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.045, 16), ctx.metal));
-    wheel.rotation.x = Math.PI / 2;
-    wheel.position.set(x, 0.07, 0.12);
-    group.add(wheel);
+  // ray + dầm bê tông chạy suốt từ đầu cổng tới hết đoạn tường nhận cánh
+  const x0 = -w / 2 - 0.5;
+  const x1 = wallX0 + parkLen - 0.1;
+  group.add(box(x1 - x0, 0.045, 0.16, ctx.concrete, (x0 + x1) / 2, 0.0225, zLeaf));
+  group.add(box(x1 - x0, 0.03, 0.045, ctx.metal, (x0 + x1) / 2, 0.06, zLeaf));
+
+  // bát dẫn hướng ở hai trụ (hai con lăn kẹp hai bên cánh)
+  for (const gx of [-w / 2 - 0.05, w / 2 + 0.05]) {
+    group.add(box(0.14, 0.14, 0.04, ctx.metal, gx, 0.62, -0.25));
+    for (const s of [-1, 1]) {
+      const roller = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.12, 12), ctx.metal));
+      roller.position.set(gx, 0.62, zLeaf + s * 0.04);
+      group.add(roller);
+    }
   }
+
+  const leaf = buildLeaf(ctx, leafW, h - clearance, p);
+  leaf.position.set(-w / 2 - overlap, clearance, zLeaf);
+  group.add(leaf);
+  // xe lăn dưới cánh
+  for (const lx of [0.35, leafW - 0.35]) {
+    leaf.add(box(0.2, 0.05, 0.07, ctx.metal, lx, -0.01, 0));
+    for (const wx of [-0.06, 0.06]) {
+      const wheel = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.04, 16), ctx.metal));
+      wheel.rotation.x = Math.PI / 2;
+      wheel.position.set(lx + wx, railY + 0.034 - clearance, 0);
+      leaf.add(wheel);
+    }
+  }
+
+  const baseX = leaf.position.x;
+  let t = 0;
+  group.userData.motion = {
+    labelOff: 'Mở cổng',
+    labelOn: 'Đóng cổng',
+    update(on, dt) {
+      const target = on ? 1 : 0;
+      t += Math.sign(target - t) * Math.min(Math.abs(target - t), dt * 0.35);
+      const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      leaf.position.x = baseX + e * travel;
+    },
+  };
+  // camera lấy khung theo phần cổng + một đoạn tường, không phải cả quãng lùa
+  group.userData.fit = { minX: -w / 2 - 0.9, maxX: w / 2 + 0.4 + 1.6 };
   return group;
 }
 
@@ -387,7 +436,7 @@ function buildRail(ctx, p) {
   return group;
 }
 
-const BUILDERS = { swing: buildSwing, slide: buildSlide, fence: buildFence, rail: buildRail };
+const BUILDERS = { swing: buildSwing, slide: buildSlide, fence: buildFence, rail: buildRail, swingseat: buildSwingSeat, hammock: buildHammock, pergola: buildPergola, balcony: buildBalcony };
 
 // ---------- API ----------
 export function buildGate(params, colorHex) {

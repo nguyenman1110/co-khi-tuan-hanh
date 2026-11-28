@@ -24,8 +24,8 @@ const RAIL = 0.065; // bản thanh ngang
 const JOINT = 0.008; // khe giữa hai cánh
 const BOTTOM = 0.018; // khe chân cánh
 const JAMB_GAP = 0.004; // khe cánh – trụ khung bao
-const AXIS_X_OFF = 0.07; // trục bản lề trụ cách mặt trụ khung bao (lệch vào lòng cổng)
-const GJ = 0.06; // trục bản lề trụ → mặt trong cánh ngoài
+// AXIS_X_OFF: trục bản lề trụ cách mặt trụ khung bao; GJ: trục → mặt trong cánh ngoài. Giá trị theo từng kiểu mở, đặt trong buildPanoGate.
+// Khe giữa cánh đã mở 90° và trụ khung bao = AXIS_X_OFF + (mặt sau cánh so với trục): 4 cánh gập 7 mm, 2 cánh 33 mm (trước đây 27 / 130 mm).
 const GF = 0.024; // trục bản lề gập → mặt trong cánh
 const SHEET_T = 0.003;
 const SHEET_Z = 0.0165; // mặt sau tấm pano
@@ -86,6 +86,8 @@ export function buildPanoGate(p, colorHex, opts = {}) {
   const layout = p.layout === 'swing2' ? 'swing2' : 'fold4';
   const perSide = layout === 'fold4' ? 2 : 1;
   const n = perSide * 2;
+  const AXIS_X_OFF = layout === 'fold4' ? 0.05 : 0.014;
+  const GJ = layout === 'fold4' ? 0.06 : 0.0235;
   const w = p.w;
   const h = p.h;
   const H = h - BOTTOM;
@@ -203,8 +205,10 @@ export function buildPanoGate(p, colorHex, opts = {}) {
     cyl(side, 0.0055, 0.118, mats.satin, axisX, y, axisZ, 'y', 12);
     cyl(side, R * 1.06, 0.005, mats.hardware, axisX, y + 0.0545, axisZ, 'y', 20);
     cyl(side, R * 1.06, 0.005, mats.hardware, axisX, y - 0.0545, axisZ, 'y', 20);
-    const z0 = axisZ + R - 0.004;
-    const z1 = z0 + 0.012;
+    // 4 cánh: bát nằm phía cánh (+z) của cối; 2 cánh (cối sát cánh): bát chuyển ra sau cối để không chạm khung cánh.
+    const behind = layout !== 'fold4';
+    const z1 = behind ? axisZ - R + 0.004 : axisZ + R - 0.004 + 0.012;
+    const z0 = z1 - 0.012;
     const xEnd = -w / 2 - JAMB_W / 2 - 0.012;
     box(side, axisX - xEnd, KH, z1 - z0, mats.hardware, (axisX + xEnd) / 2, ky, (z0 + z1) / 2, 'bat-ban-le-tru');
     const jb = JAMB_Z - JAMB_D / 2;

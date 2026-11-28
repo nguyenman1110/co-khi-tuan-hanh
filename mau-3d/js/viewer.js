@@ -96,6 +96,10 @@ export function createStage(renderer) {
     shadowCatcher.position.y = y - 0.001;
 
     const box = new THREE.Box3().setFromObject(group);
+    if (group.userData.fit) {
+      box.min.x = group.userData.fit.minX; // phần nhìn chính (mô hình có đoạn dài phụ như tường nhận cánh lùa)
+      box.max.x = group.userData.fit.maxX;
+    }
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
     const target = new THREE.Vector3(center.x, center.y - size.y * 0.04, 0);
@@ -206,6 +210,9 @@ export function createViewer(container, options = {}) {
     },
     setColor(hex) {
       setGateColor(stage.getGroup(), hex);
+    },
+    getGroup() {
+      return stage.getGroup();
     },
     setAutoRotate(on) {
       wantAutoRotate = on;

@@ -92,6 +92,28 @@ function setupHeight() {
   });
 }
 
+// Chuyển động của mô hình (mở cổng lùa, đưa xích đu / võng)
+const motionBtn = document.getElementById('motion');
+let motionOn = false;
+let lastT = performance.now();
+let lastLabel = '';
+function motionLoop(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+  const m = viewer?.getGroup()?.userData.motion;
+  if (m) {
+    const label = motionOn ? m.labelOn : m.labelOff;
+    if (label !== lastLabel) { motionBtn.textContent = label; lastLabel = label; }
+    motionBtn.hidden = false;
+    m.update(motionOn, dt);
+  } else motionBtn.hidden = true;
+  requestAnimationFrame(motionLoop);
+}
+if (viewer) {
+  motionBtn.addEventListener('click', () => { motionOn = !motionOn; });
+  requestAnimationFrame(motionLoop);
+}
+
 rotateBtn.addEventListener('click', () => {
   if (!viewer) return;
   const on = !viewer.isAutoRotate();
