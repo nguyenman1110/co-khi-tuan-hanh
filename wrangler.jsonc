@@ -1,0 +1,8 @@
+{
+  // Cloudflare Pages: thư mục xuất bản + kho KV lưu danh sách mẫu 3D bị ẩn (quản lý ở /admin/).
+  // Mật khẩu admin KHÔNG nằm ở đây: đặt bằng  npx wrangler pages secret put ADMIN_PASSWORD --project-name co-khi-tuan-hanh
+  "name": "co-khi-tuan-hanh",
+  "pages_build_output_dir": "./public",
+  "compatibility_date": "2026-11-01",
+  "kv_namespaces": [{ "binding": "HIDDEN_MODELS", "id": "867d8d790b9d4cae9afda71215f62ea1" }]
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#073b78">
+<title>Quản lý mẫu 3D — Cơ khí Tuân Hạnh</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Về trang chủ"><img src="/assets/logo-480.webp" width="88" height="62" alt="Cơ khí Tuân Hạnh"></a>
+    <b class="title">Quản lý mẫu 3D</b>
+    <span class="grow"></span>
+    <a class="link" href="/mau-3d/" target="_blank" rel="noopener">Xem thư viện ↗</a>
+    <button type="button" class="btn ghost" id="logout" hidden>Đăng xuất</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Đăng nhập -->
+  <section class="login" id="login" hidden>
+    <h1>Đăng nhập quản trị</h1>
+    <p>Nhập mật khẩu admin để ẩn / hiện mẫu 3D trên website.</p>
+    <form id="login-form" autocomplete="off">
+      <label for="pw">Mật khẩu</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <button class="btn primary" type="submit" id="login-btn">Đăng nhập</button>
+      <p class="err" id="login-err" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- Quản lý -->
+  <section id="app" hidden>
+    <div class="summary">
+      <div><b id="n-shown">0</b><span>mẫu đang hiện</span></div>
+      <div><b id="n-hidden">0</b><span>mẫu đang ẩn</span></div>
+      <p>Bật / tắt công tắc để ẩn hoặc hiện mẫu trên website. Thay đổi có hiệu lực ngay, không cần deploy lại. Mẫu bị ẩn sẽ biến khỏi thư viện, trang chủ và trang sản phẩm; ai mở link trực tiếp sẽ được chuyển về thư viện.</p>
+    </div>
+    <div class="tools">
+      <div class="chips" id="chips" role="group" aria-label="Lọc theo loại"></div>
+      <input type="search" id="q" placeholder="Tìm tên mẫu…" aria-label="Tìm tên mẫu">
+    </div>
+    <div class="bulk">
+      <span id="count" aria-live="polite"></span>
+      <span class="grow"></span>
+      <button type="button" class="btn ghost" id="show-all">Hiện tất cả mẫu đang lọc</button>
+      <button type="button" class="btn ghost" id="hide-all">Ẩn tất cả mẫu đang lọc</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/admin/admin.js"></script>
+</body>
+</html>
