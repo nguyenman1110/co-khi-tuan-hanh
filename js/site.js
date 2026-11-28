@@ -5,14 +5,14 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   // Menu điện thoại
-  const nav = $('#nav');
-  const menu = $('.menu');
+  const nav = $('#mh-nav');
+  const menu = $('.mh-menu');
   if (nav && menu) {
     menu.addEventListener('click', () => {
       const open = nav.classList.toggle('open');
       menu.setAttribute('aria-expanded', String(open));
     });
-    $$('.nav-links a').forEach((a) => a.addEventListener('click', () => nav.classList.remove('open')));
+    $$('.mh-links a').forEach((a) => a.addEventListener('click', () => nav.classList.remove('open')));
   }
 
   // Hiện dần khi cuộn

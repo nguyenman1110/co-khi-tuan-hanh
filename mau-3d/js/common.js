@@ -39,7 +39,9 @@ const I = {
 };
 export const ICONS = I;
 
+import { mountMainChrome } from './main-chrome.js';
 export function mountChrome(active) {
+  if (SITE.embedded) { mountMainChrome(); return; }
   const q = new URLSearchParams(location.search).get('loai') || '';
   const links = [
     ['home', 'index.html', SITE.homeLabel || 'Trang chủ'],

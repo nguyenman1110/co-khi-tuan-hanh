@@ -1,0 +1,102 @@
+/* Header, footer, nút liên hệ nổi dùng CHUNG cho trang chính và các trang mẫu 3D (/mau-3d/).
+   Mọi lớp đều có tiền tố mh- để không đụng CSS riêng của từng trang. */
+:root { --mh-h: 76px; --zalo: #0068ff; }
+.mh-header, .mh-footer, .mh-float, .mh-mobilebar { font-family: 'Be Vietnam Pro', Arial, Helvetica, sans-serif; line-height: 1.6; }
+.mh-container { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+.mh-skip { position: absolute; left: -999px; top: 8px; background: var(--blue); color: #fff; padding: 8px 14px; border-radius: 4px; z-index: 100; }
+.mh-skip:focus { left: 8px; }
+
+/* ---------- Header ---------- */
+.mh-header { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.mh-nav { height: var(--mh-h); display: flex; align-items: center; gap: 26px; }
+.mh-brand { flex: none; display: flex; align-items: center; }
+.mh-brand img { height: 62px; width: auto; }
+.mh-links { display: flex; align-items: center; gap: 24px; flex: 1; justify-content: center; font-size: 13px; font-weight: 700; color: #14263c; }
+.mh-links a { position: relative; padding: 28px 0 24px; white-space: nowrap; text-transform: uppercase; }
+.mh-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 18px; height: 2px; background: var(--blue); transform: scaleX(0); transition: transform .25s; }
+.mh-links a:hover, .mh-links a[aria-current] { color: var(--blue); }
+.mh-links a:hover::after, .mh-links a[aria-current]::after { transform: scaleX(1); }
+.mh-links .mh-3d { color: var(--orange); }
+.mh-links .mh-3d::after { background: var(--orange); }
+.mh-phone { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 8px; border-radius: 999px; background: linear-gradient(135deg, var(--blue), var(--blue2)); color: #fff; box-shadow: 0 7px 18px rgba(7, 59, 120, 0.2); transition: transform .25s, box-shadow .25s; white-space: nowrap; }
+.mh-phone:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(7, 59, 120, 0.28); }
+.mh-phone i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); font-style: normal; }
+.mh-phone svg { width: 16px; height: 16px; }
+.mh-phone span { display: grid; line-height: 1.15; }
+.mh-phone small { font-size: 8px; letter-spacing: 0.12em; opacity: 0.75; font-weight: 700; }
+.mh-phone b { font-size: 13px; font-weight: 800; }
+.mh-menu { display: none; margin-left: auto; width: 44px; height: 44px; border: 0; background: none; color: var(--blue); cursor: pointer; padding: 0; }
+.mh-menu svg { width: 26px; height: 26px; }
+
+/* ---------- Footer ---------- */
+.mh-footer { padding: 44px 0 26px; background: #fff; border-top: 1px solid var(--line); color: #5d6874; }
+.mh-footer-grid { display: grid; grid-template-columns: 1.45fr 1fr 1.2fr 1.45fr; gap: 38px; }
+.mh-footer h3 { font-size: 12px; text-transform: uppercase; margin: 0 0 16px; letter-spacing: 0.04em; color: var(--ink); }
+.mh-footer p, .mh-footer li, .mh-footer a { font-size: 13px; color: #5d6874; }
+.mh-footer ul { display: grid; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.mh-footer a:hover { color: var(--blue); }
+.mh-footer-brand img { height: 84px; width: auto; margin-bottom: 8px; }
+.mh-footer-brand p { max-width: 280px; line-height: 1.65; margin: 0; }
+.mh-social { display: flex; gap: 9px; margin-top: 14px; }
+.mh-social a { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; font-size: 14px; }
+.mh-social a:hover { background: var(--orange); color: #fff; }
+.mh-social svg { width: 17px; height: 17px; fill: currentColor; }
+.mh-contact-line { display: flex; gap: 10px; margin: 0 0 10px; font-size: 13px; }
+.mh-contact-line svg { flex: none; width: 17px; height: 17px; margin-top: 3px; color: var(--orange); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mh-copyright { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 16px; color: #89939e; font-size: 12px; }
+
+/* ---------- Nút liên hệ nổi ---------- */
+.mh-float { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: grid; gap: 12px; }
+.mh-float a { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; color: #fff; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.26); transition: transform .2s; }
+.mh-float a:hover { transform: scale(1.08); }
+.mh-float .mh-call { background: var(--orange); }
+.mh-float .mh-zalo { background: var(--zalo); font-weight: 800; font-size: 14px; letter-spacing: -0.02em; }
+.mh-float svg { width: 24px; height: 24px; }
+.mh-mobilebar { display: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .mh-nav { gap: 14px; }
+  .mh-links { gap: 14px; font-size: 12px; }
+  .mh-footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 960px) {
+  :root { --mh-h: 66px; }
+  .mh-links { display: none; position: absolute; top: var(--mh-h); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; padding: 6px 24px 14px; box-shadow: 0 14px 24px rgba(0, 0, 0, 0.1); border-bottom: 1px solid var(--line); font-size: 13px; }
+  .mh-nav.open .mh-links { display: flex; }
+  .mh-links a { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .mh-links a::after { display: none; }
+  .mh-phone { margin-left: auto; padding: 6px 12px 6px 6px; }
+  .mh-phone small { display: none; }
+  .mh-menu { display: block; margin-left: 0; }
+  .mh-brand img { height: 52px; }
+  .mh-float { display: none; }
+  .mh-mobilebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: grid; grid-template-columns: 1fr 1fr 1fr; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12); padding-bottom: env(safe-area-inset-bottom); }
+  .mh-mobilebar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 9px 4px 8px; font-size: 11.5px; font-weight: 800; color: var(--ink); text-transform: uppercase; letter-spacing: 0.02em; min-height: 56px; }
+  .mh-mobilebar a svg { width: 21px; height: 21px; }
+  .mh-mobilebar .mh-m-call { color: var(--orange); }
+  .mh-mobilebar .mh-m-zalo { color: var(--zalo); }
+  .mh-mobilebar .mh-m-quote { color: #fff; background: var(--blue); }
+  body { padding-bottom: 60px; }
+}
+@media (max-width: 640px) {
+  .mh-container { width: min(100% - 28px, 1180px); }
+  .mh-footer-grid { grid-template-columns: 1fr; gap: 26px; }
+}
+@media (max-width: 380px) {
+  .mh-phone b { font-size: 12px; }
+}
+
+/* ---------- Trang xem 3D (/mau-3d/pano, chi-tiet): bố cục toàn màn hình, không cần footer / nút nổi che khung ---------- */
+.pano-page .mh-float { display: none; }
+.pano-page .mh-footer { margin-top: 0; }
+@media (max-width: 960px) {
+  .pano-page { padding-bottom: 0; }
+  .pano-page .mh-header { position: relative; flex: none; }
+  .pano-page .mh-footer, .pano-page .mh-mobilebar { display: none; }
+}
+@media (max-width: 960px) and (orientation: landscape) and (max-height: 520px) {
+  .pano-page .mh-header { display: none; }
+}
+/* Thư viện / trang chi tiết 3D: chừa khoảng trước footer như trang chính */
+.m3d-page .mh-footer { margin-top: 72px; }
