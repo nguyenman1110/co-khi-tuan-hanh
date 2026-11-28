@@ -14,9 +14,17 @@ export const CATEGORIES = [
   { id: 'cong-pano', ten: 'Cổng pano' },
   { id: 'cong-4-canh', ten: 'Cổng 4 cánh' },
   { id: 'cong-lua', ten: 'Cổng lùa' },
-  { id: 'rao-sat', ten: 'Rào sắt' },
+  { id: 'rao-sat', ten: 'Hàng rào sắt' },
   { id: 'lan-can', ten: 'Lan can' },
 ];
+
+// Nhóm cấp 1 trong bộ lọc: Cổng / Hàng rào / Lan can. Nhóm "Cổng" có thêm bộ lọc kiểu cổng (CATEGORIES).
+export const GROUPS = [
+  { id: 'cong', ten: 'Cổng', loai: ['cong-phoi', 'cong-pano', 'cong-4-canh', 'cong-lua'] },
+  { id: 'rao-sat', ten: 'Hàng rào', loai: ['rao-sat'] },
+  { id: 'lan-can', ten: 'Lan can', loai: ['lan-can'] },
+];
+export const groupOf = (loai) => GROUPS.find((g) => g.loai.includes(loai))?.id;
 
 export const STYLES = [
   { id: 'co-dien', ten: 'Cổ điển' },
@@ -282,7 +290,7 @@ export const MODELS = [
   // ---------- Rào sắt ----------
   {
     id: 'rao-sat-mui-giao',
-    ten: 'Rào sắt mũi giáo',
+    ten: 'Hàng rào sắt mũi giáo',
     loai: 'rao-sat',
     phongCach: 'co-dien',
     kichThuoc: 'Mỗi tấm rộng 2,0 m × Cao 1,8 m (chỉnh được)',
@@ -294,7 +302,7 @@ export const MODELS = [
   },
   {
     id: 'rao-sat-hoa-van',
-    ten: 'Rào sắt hoa văn uốn',
+    ten: 'Hàng rào sắt hoa văn uốn',
     loai: 'rao-sat',
     phongCach: 'co-dien',
     kichThuoc: 'Mỗi tấm rộng 2,0 m × Cao 1,8 m (chỉnh được)',
@@ -306,7 +314,7 @@ export const MODELS = [
   },
   {
     id: 'rao-sat-thanh-dung',
-    ten: 'Rào sắt thanh đứng đơn giản',
+    ten: 'Hàng rào sắt thanh đứng đơn giản',
     loai: 'rao-sat',
     phongCach: 'hien-dai',
     kichThuoc: 'Mỗi tấm rộng 2,0 m × Cao 1,7 m (chỉnh được)',

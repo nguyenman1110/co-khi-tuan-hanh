@@ -16,7 +16,7 @@ const $ = (id) => document.getElementById(id);
 
 const found = getModel(new URLSearchParams(location.search).get('id'));
 if (found && found.trang === 'pano') init(found);
-else location.replace('mau.html');
+else location.replace('./');
 
 // Trên điện thoại cột tuỳ chọn chia thành tab; trên máy tính các khối hiện liền nhau (CSS ẩn thanh tab).
 function setupTabs(noOps) {
@@ -41,7 +41,7 @@ function init(model) {
   document.title = `${model.ten} — ${SITE.name}`;
   $('name').textContent = model.ten;
   $('crumb-cat').textContent = labelOf(CATEGORIES, model.loai);
-  $('crumb-cat').href = `mau.html?loai=${encodeURIComponent(model.loai)}`;
+  $('crumb-cat').href = `./?loai=${encodeURIComponent(model.loai)}`;
   $('desc').textContent = model.moTa;
   $('quote-cta').href = quoteUrl(model.ten);
   $('w').innerHTML = `${mm(p.w)} <em>mm</em>`;

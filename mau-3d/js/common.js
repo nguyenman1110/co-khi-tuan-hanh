@@ -45,9 +45,9 @@ export function mountChrome(active) {
   const q = new URLSearchParams(location.search).get('loai') || '';
   const links = [
     ['home', 'index.html', SITE.homeLabel || 'Trang chủ'],
-    ['gallery', 'mau.html', 'Tất cả mẫu'],
-    ['fence', 'mau.html?loai=rao-sat', 'Hàng rào'],
-    ['rail', 'mau.html?loai=lan-can', 'Lan can'],
+    ['gallery', './', 'Tất cả mẫu'],
+    ['fence', './?loai=rao-sat', 'Hàng rào'],
+    ['rail', './?loai=lan-can', 'Lan can'],
   ];
   let act = active;
   if (active === 'gallery' && q === 'rao-sat') act = 'fence';

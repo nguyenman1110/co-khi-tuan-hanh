@@ -9,7 +9,7 @@ mountChrome('gallery');
 const found = getModel(new URLSearchParams(location.search).get('id'));
 if (found && found.trang === 'pano') location.replace(`pano.html?id=${encodeURIComponent(found.id)}`);
 else if (found) init(found);
-else location.replace('mau.html'); // mã mẫu không tồn tại → về thư viện
+else location.replace('./'); // mã mẫu không tồn tại → về thư viện
 
 function init(model) {
 document.title = `${model.ten} — ${SITE.name}`;
