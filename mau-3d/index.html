@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073b78">
+  <title>Mẫu cổng sắt, rào sắt, lan can 3D — Cơ khí Tuân Hạnh</title>
+  <meta name="description" content="Thư viện mẫu cổng sắt, rào sắt, lan can 3D của Cơ khí Tuân Hạnh: xoay 360°, mở đóng cổng, đổi màu sơn, xem chi tiết từng linh kiện.">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+  <style>.stage .view { position: absolute; inset: 0; }</style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Cơ khí Tuân Hạnh · Thư viện mẫu 3D</span>
+          <h1>Xem trước <span>mẫu cổng sắt</span><br>ngay trên màn hình</h1>
+          <p class="lead">Xoay 360°, mở – đóng cổng, đổi màu sơn, đặt cổng vào sân nhà và xem tận từng chi tiết bản lề, chốt khóa, hoa văn CNC. Chọn mẫu ưng ý trước khi làm.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mau.html">Xem tất cả mẫu</a>
+            <a class="btn btn-ghost" id="hero-main" href="#">Về trang chính</a>
+          </div>
+        </div>
+        <div class="stage" id="hero-stage">
+          <div class="view" id="hero-view"></div>
+          <span class="badge" id="hero-badge"></span>
+          <span class="hint">Kéo để xoay góc nhìn</span>
+          <div class="stage-actions">
+            <button type="button" class="stage-btn" id="hero-toggle">Mở cổng</button>
+            <a class="stage-btn alt" id="hero-detail" href="pano.html">Xem chi tiết 3D →</a>
+          </div>
+          <div class="ov-loading" id="hero-loading"><b>Đang dựng cảnh 3D…</b><span>Biệt thự, sân vườn và cổng</span></div>
+          <div class="stage-fallback">Trình duyệt của bạn chưa hỗ trợ hiển thị 3D. Bạn vẫn có thể xem danh sách mẫu bên dưới.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Danh mục mẫu</h2>
+          <a class="link-more" href="mau.html">Xem tất cả →</a>
+        </div>
+        <div class="cats" id="cats"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Mẫu nổi bật</h2>
+          <a class="link-more" href="mau.html">Xem tất cả →</a>
+        </div>
+        <div class="grid" id="featured"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="js/page-home.js"></script>
+</body>
+</html>

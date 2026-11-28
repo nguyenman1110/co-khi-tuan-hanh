@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://co-khi-tuan-hanh.pages.dev/sitemap.xml

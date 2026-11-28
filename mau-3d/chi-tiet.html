@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chi tiết mẫu — Cơ khí Tuân Hạnh</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+  <style>.stage .view { position: absolute; inset: 0; }</style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="wrap">
+    <nav class="crumbs" aria-label="Đường dẫn">
+      <a href="index.html">Trang chủ</a> / <a href="mau.html">Mẫu cổng</a> / <span id="crumb-name"></span>
+    </nav>
+
+    <div class="detail">
+      <div class="stage" id="stage">
+        <div class="view" id="view"></div>
+        <span class="hint">Kéo để xoay · cuộn / chụm để phóng to</span>
+        <div class="stage-fallback">Trình duyệt của bạn chưa hỗ trợ hiển thị 3D. Bạn vẫn xem được thông số bên cạnh.</div>
+      </div>
+
+      <aside class="panel">
+        <h1 id="name"></h1>
+        <div class="tags" id="tags"></div>
+        <a class="btn btn-primary btn-sm quote-btn" id="quote-cta" href="#">Báo giá mẫu này →</a>
+
+        <h3>Màu sơn</h3>
+        <div class="swatches" id="swatches"></div>
+
+        <div id="height-ctl" hidden>
+          <h3>Chiều cao</h3>
+          <div class="rng"><label for="rng-h"><span id="rng-h-label">Chiều cao</span><b id="rng-h-v"></b></label><input type="range" id="rng-h" min="0.8" max="2.4" step="0.05" value="1.8"></div>
+          <div class="rng" id="rng-base-wrap"><label for="rng-base"><span>Chiều cao tường chân rào</span><b id="rng-base-v"></b></label><input type="range" id="rng-base" min="0.1" max="1.2" step="0.05" value="0.35"></div>
+        </div>
+
+        <div class="toggle-row">
+          <button type="button" class="btn btn-ghost btn-sm" id="rotate" aria-pressed="true">Tự xoay: bật</button>
+        </div>
+
+        <h3>Thông số</h3>
+        <dl class="specs" id="specs"></dl>
+
+        <h3>Mô tả</h3>
+        <p id="desc"></p>
+
+      </aside>
+    </div>
+
+    <section class="section" id="similar-section" hidden>
+      <div class="section-head"><h2>Mẫu tương tự</h2></div>
+      <div class="grid" id="similar"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="js/page-detail.js"></script>
+</body>
+</html>

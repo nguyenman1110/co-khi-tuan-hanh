@@ -1,0 +1,28 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/assets/*
+  Cache-Control: public, max-age=2592000
+
+/css/*
+  Cache-Control: public, max-age=3600
+
+/js/*
+  Cache-Control: public, max-age=3600
+
+/mau-3d/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/mau-3d/thumbs/*
+  Cache-Control: public, max-age=604800
+
+/mau-3d/css/*
+  Cache-Control: public, max-age=3600
+
+/mau-3d/js/*
+  Cache-Control: public, max-age=3600
+
+/mau-3d/data/*
+  Cache-Control: public, max-age=3600

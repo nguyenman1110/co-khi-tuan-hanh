@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mô phỏng 3D chi tiết — Cơ khí Tuân Hạnh</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body class="pano-page">
+  <header id="site-header"></header>
+
+  <main class="pano-main">
+    <div class="pano-stage" id="stage">
+      <div class="view" id="view"></div>
+      <div class="ov ov-badge"><strong id="dim-badge"></strong><span id="face-label">MẶT NGOÀI · NHÌN TỪ ĐƯỜNG VÀO</span></div>
+      <a class="ov-cta" id="quote-cta" href="#">Báo giá mẫu này →</a>
+      <button type="button" class="ov-btn" id="fullscreen" title="Toàn màn hình" aria-label="Toàn màn hình">⛶</button>
+      <div class="ov ov-hint">Kéo để xoay · cuộn / chụm để phóng to · chuột phải hoặc 2 ngón để dịch</div>
+      <div class="ov-loading" id="loading"><b>Đang dựng mô hình 3D…</b><span>Khung, pano, bản lề, chốt, mối hàn và cảnh nhà</span></div>
+    </div>
+
+    <aside class="pano-panel">
+      <div class="p-head">
+        <nav class="crumbs" aria-label="Đường dẫn">
+          <a href="index.html">Trang chủ</a> / <a id="crumb-cat" href="mau.html">Mẫu cổng</a>
+        </nav>
+        <h1 id="name"></h1>
+      </div>
+
+      <div class="tabs" id="tabs" role="tablist" aria-label="Tuỳ chọn">
+        <button type="button" role="tab" data-tab="ops">Vận hành</button>
+        <button type="button" role="tab" data-tab="views">Góc nhìn</button>
+        <button type="button" role="tab" data-tab="look">Màu &amp; cảnh</button>
+        <button type="button" role="tab" data-tab="height">Chiều cao</button>
+        <button type="button" role="tab" data-tab="info">Thông tin</button>
+      </div>
+
+      <section class="tab-pane pane-specs" data-pane="info">
+        <div class="tags" id="tags"></div>
+        <div class="spec-grid">
+          <div><small>CHIỀU RỘNG</small><b id="w"></b></div>
+          <div><small>CHIỀU CAO</small><b id="h"></b></div>
+        </div>
+      </section>
+
+      <section class="tab-pane" data-pane="ops" id="ops">
+        <h3>Vận hành</h3>
+        <button type="button" class="btn btn-primary block" id="toggle">Mở cổng</button>
+        <div class="progress"><span id="state">Cổng đang đóng</span><span id="percent">0%</span></div>
+        <input type="range" id="amount" min="0" max="100" value="0" aria-label="Độ mở cổng">
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost btn-sm" id="bolt">Rút chốt ngang</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="auto">Tự động trình diễn</button>
+        </div>
+      </section>
+
+      <section class="tab-pane" data-pane="views">
+        <h3>Góc nhìn</h3>
+        <div class="views" id="views"></div>
+      </section>
+
+      <section class="tab-pane" data-pane="look">
+        <h3>Màu sơn</h3>
+        <div class="swatches" id="swatches"></div>
+        <h3>Hiển thị</h3>
+        <label class="opt" for="villa"><span>Cảnh biệt thự sân vườn</span><input type="checkbox" id="villa" checked></label>
+        <label class="opt" id="fence-opt" for="fence-style"><span>Hàng rào sân</span><select id="fence-style"></select></label>
+        <label class="opt" id="gate-opt" for="gate-pick"><span>Cổng đi kèm</span><select id="gate-pick"></select></label>
+        <label class="opt" id="shield-opt" for="shield"><span>Tấm chắn mặt trong<small>che hoa văn phía sân</small></span><input type="checkbox" id="shield"></label>
+        <label class="opt" for="dims"><span>Đường kích thước</span><input type="checkbox" id="dims"></label>
+      </section>
+
+      <section class="tab-pane" data-pane="height" id="height-ctl">
+        <h3>Chiều cao</h3>
+        <div class="rng"><label for="rng-fence"><span>Chiều cao rào</span><b id="rng-fence-v"></b></label><input type="range" id="rng-fence" min="0.6" max="2.2" step="0.05" value="1"></div>
+        <div class="rng"><label for="rng-base"><span>Chiều cao tường chân rào</span><b id="rng-base-v"></b></label><input type="range" id="rng-base" min="0.1" max="1.4" step="0.05" value="0.5"></div>
+        <div class="rng"><label for="rng-wall"><span>Chiều cao tường bao</span><b id="rng-wall-v"></b></label><input type="range" id="rng-wall" min="1" max="3.2" step="0.1" value="1.9"></div>
+      </section>
+
+      <section class="tab-pane" data-pane="info">
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost btn-sm" id="parts-open">Bảng số đo linh kiện</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="capture">Lưu ảnh PNG</button>
+        </div>
+        <h3>Mô tả</h3>
+        <p id="desc"></p>
+        <p class="note">Mô hình minh hoạ. Số đo linh kiện lấy theo hình học mô hình, độ dày thành thép hộp chưa chốt; cần đối chiếu với xưởng trước khi gia công.</p>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="parts-dialog" class="parts" aria-labelledby="parts-title">
+    <div class="parts-top">
+      <h2 id="parts-title">Bảng số đo linh kiện</h2>
+      <div>
+        <button type="button" id="parts-print">In / lưu PDF</button>
+        <button type="button" id="parts-close">Đóng</button>
+      </div>
+    </div>
+    <p class="parts-note"><b>Đơn vị: mm.</b> <span id="parts-sub"></span> Số liệu theo mô hình minh hoạ, chưa phải bảng quy cách đã chốt với xưởng.</p>
+    <div class="parts-scroll">
+      <table>
+        <thead><tr><th>STT</th><th>Linh kiện</th><th>SL</th><th>Dài / cao × rộng</th><th>Dày / sâu / Ø</th><th>Ghi chú</th></tr></thead>
+        <tbody id="parts-body"></tbody>
+      </table>
+    </div>
+  </dialog>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="js/page-pano.js"></script>
+</body>
+</html>
